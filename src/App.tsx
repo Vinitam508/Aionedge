@@ -1,18 +1,28 @@
-import React from 'react'
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { Toaster } from 'react-hot-toast';
+import Layout from './components/Layout';
+import Dashboard from './pages/Dashboard';
+import Devices from './pages/Devices';
+import Analytics from './pages/Analytics';
+import Settings from './pages/Settings';
 
 function App() {
   return (
-    <div className="min-h-screen bg-gray-100 flex items-center justify-center">
-      <div className="bg-white p-8 rounded-lg shadow-md">
-        <h1 className="text-2xl font-bold text-gray-800 mb-4">
-          IoT Smart Meter Monitoring Dashboard
-        </h1>
-        <p className="text-gray-600">
-          Welcome to your smart meter monitoring system.
-        </p>
+    <Router>
+      <div className="min-h-screen bg-gray-50">
+        <Layout>
+          <Routes>
+            <Route path="/" element={<Dashboard />} />
+            <Route path="/devices" element={<Devices />} />
+            <Route path="/analytics" element={<Analytics />} />
+            <Route path="/settings" element={<Settings />} />
+          </Routes>
+        </Layout>
+        <Toaster position="top-right" />
       </div>
-    </div>
-  )
+    </Router>
+  );
 }
 
-export default App
+export default App;
